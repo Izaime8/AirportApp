@@ -1,0 +1,709 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище SalimgareevaAirportDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Airlines">
+          <Key>
+            <PropertyRef Name="AirlineID" />
+          </Key>
+          <Property Name="AirlineID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PhoneNumber" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="LogoImage" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Brigades">
+          <Key>
+            <PropertyRef Name="BrigadeID" />
+          </Key>
+          <Property Name="BrigadeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PlaneID" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Discounts">
+          <Key>
+            <PropertyRef Name="DiscountID" />
+          </Key>
+          <Property Name="DiscountID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DiscountType" Type="varchar" MaxLength="70" Nullable="false" />
+          <Property Name="DiscountAmount" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FlightsSchedule">
+          <Key>
+            <PropertyRef Name="FlightID" />
+          </Key>
+          <Property Name="FlightID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PlaneID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DepartureDateTime" Type="datetime" Nullable="false" />
+          <Property Name="TicketPrice" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="RouteID" Type="int" Nullable="false" />
+          <Property Name="AirlineID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Passengers">
+          <Key>
+            <PropertyRef Name="PassengerID" />
+          </Key>
+          <Property Name="PassengerID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LastName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Patronymic" Type="varchar" MaxLength="100" />
+          <Property Name="PassportSeriesNumber" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="Gender" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="Address" Type="varchar(max)" />
+          <Property Name="Birthday" Type="date" />
+          <Property Name="PhoneNumber" Type="varchar" MaxLength="20" />
+          <Property Name="Photo" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Planes">
+          <Key>
+            <PropertyRef Name="PlaneID" />
+          </Key>
+          <Property Name="PlaneID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductionYear" Type="int" Nullable="false" />
+          <Property Name="SeatCapacity" Type="int" Nullable="false" />
+          <Property Name="CargoCapacity" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Positions">
+          <Key>
+            <PropertyRef Name="PositionID" />
+          </Key>
+          <Property Name="PositionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PositionName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Routes">
+          <Key>
+            <PropertyRef Name="RouteID" />
+          </Key>
+          <Property Name="RouteID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DeparturePlace" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ArrivalPlace" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="TransferPoint" Type="varchar" MaxLength="100" />
+          <Property Name="RouteTimeInHours" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TicketsSales">
+          <Key>
+            <PropertyRef Name="SaleID" />
+          </Key>
+          <Property Name="SaleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PassengerID" Type="int" Nullable="false" />
+          <Property Name="SaleDate" Type="date" Nullable="false" />
+          <Property Name="SaleTime" Type="time" Precision="7" Nullable="false" />
+          <Property Name="FlightID" Type="int" Nullable="false" />
+          <Property Name="DiscountID" Type="int" />
+          <Property Name="HasBaggage" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Workers">
+          <Key>
+            <PropertyRef Name="WorkerID" />
+          </Key>
+          <Property Name="WorkerID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LastName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Patronymic" Type="varchar" MaxLength="50" />
+          <Property Name="BirthYear" Type="int" Nullable="false" />
+          <Property Name="HireYear" Type="int" Nullable="false" />
+          <Property Name="PositionID" Type="int" Nullable="false" />
+          <Property Name="BrigadeID" Type="int" />
+          <Property Name="Gender" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="City" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Street" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HouseNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="PhoneNumber" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Login" Type="varchar" MaxLength="50" />
+          <Property Name="Password" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK__FlightsSc__Route__6A30C649">
+          <End Role="Routes" Type="Self.Routes" Multiplicity="1" />
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Routes">
+              <PropertyRef Name="RouteID" />
+            </Principal>
+            <Dependent Role="FlightsSchedule">
+              <PropertyRef Name="RouteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TicketsSa__Disco__71D1E811">
+          <End Role="Discounts" Type="Self.Discounts" Multiplicity="0..1" />
+          <End Role="TicketsSales" Type="Self.TicketsSales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Discounts">
+              <PropertyRef Name="DiscountID" />
+            </Principal>
+            <Dependent Role="TicketsSales">
+              <PropertyRef Name="DiscountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TicketsSa__Passe__6FE99F9F">
+          <End Role="Passengers" Type="Self.Passengers" Multiplicity="1" />
+          <End Role="TicketsSales" Type="Self.TicketsSales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Passengers">
+              <PropertyRef Name="PassengerID" />
+            </Principal>
+            <Dependent Role="TicketsSales">
+              <PropertyRef Name="PassengerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Brigades_Planes">
+          <End Role="Planes" Type="Self.Planes" Multiplicity="1" />
+          <End Role="Brigades" Type="Self.Brigades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Planes">
+              <PropertyRef Name="PlaneID" />
+            </Principal>
+            <Dependent Role="Brigades">
+              <PropertyRef Name="PlaneID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FlightsSchedule_Airlines">
+          <End Role="Airlines" Type="Self.Airlines" Multiplicity="1" />
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Airlines">
+              <PropertyRef Name="AirlineID" />
+            </Principal>
+            <Dependent Role="FlightsSchedule">
+              <PropertyRef Name="AirlineID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FlightsSchedule_Planes">
+          <End Role="Planes" Type="Self.Planes" Multiplicity="1" />
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Planes">
+              <PropertyRef Name="PlaneID" />
+            </Principal>
+            <Dependent Role="FlightsSchedule">
+              <PropertyRef Name="PlaneID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TicketsSales_FlightsSchedule">
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="1" />
+          <End Role="TicketsSales" Type="Self.TicketsSales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FlightsSchedule">
+              <PropertyRef Name="FlightID" />
+            </Principal>
+            <Dependent Role="TicketsSales">
+              <PropertyRef Name="FlightID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Workers_Brigades">
+          <End Role="Brigades" Type="Self.Brigades" Multiplicity="0..1" />
+          <End Role="Workers" Type="Self.Workers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brigades">
+              <PropertyRef Name="BrigadeID" />
+            </Principal>
+            <Dependent Role="Workers">
+              <PropertyRef Name="BrigadeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Workers_Positions">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="1" />
+          <End Role="Workers" Type="Self.Workers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="PositionID" />
+            </Principal>
+            <Dependent Role="Workers">
+              <PropertyRef Name="PositionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище SalimgareevaAirportDBModelContainer">
+          <EntitySet Name="Airlines" EntityType="Self.Airlines" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Brigades" EntityType="Self.Brigades" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Discounts" EntityType="Self.Discounts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FlightsSchedule" EntityType="Self.FlightsSchedule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Passengers" EntityType="Self.Passengers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Planes" EntityType="Self.Planes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Positions" EntityType="Self.Positions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Routes" EntityType="Self.Routes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TicketsSales" EntityType="Self.TicketsSales" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Workers" EntityType="Self.Workers" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__FlightsSc__Route__6A30C649" Association="Self.FK__FlightsSc__Route__6A30C649">
+            <End Role="Routes" EntitySet="Routes" />
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TicketsSa__Disco__71D1E811" Association="Self.FK__TicketsSa__Disco__71D1E811">
+            <End Role="Discounts" EntitySet="Discounts" />
+            <End Role="TicketsSales" EntitySet="TicketsSales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TicketsSa__Passe__6FE99F9F" Association="Self.FK__TicketsSa__Passe__6FE99F9F">
+            <End Role="Passengers" EntitySet="Passengers" />
+            <End Role="TicketsSales" EntitySet="TicketsSales" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Brigades_Planes" Association="Self.FK_Brigades_Planes">
+            <End Role="Planes" EntitySet="Planes" />
+            <End Role="Brigades" EntitySet="Brigades" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FlightsSchedule_Airlines" Association="Self.FK_FlightsSchedule_Airlines">
+            <End Role="Airlines" EntitySet="Airlines" />
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FlightsSchedule_Planes" Association="Self.FK_FlightsSchedule_Planes">
+            <End Role="Planes" EntitySet="Planes" />
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TicketsSales_FlightsSchedule" Association="Self.FK_TicketsSales_FlightsSchedule">
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+            <End Role="TicketsSales" EntitySet="TicketsSales" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Workers_Brigades" Association="Self.FK_Workers_Brigades">
+            <End Role="Brigades" EntitySet="Brigades" />
+            <End Role="Workers" EntitySet="Workers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Workers_Positions" Association="Self.FK_Workers_Positions">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Workers" EntitySet="Workers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SalimgareevaAirportDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Airlines">
+          <Key>
+            <PropertyRef Name="AirlineID" />
+          </Key>
+          <Property Name="AirlineID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LogoImage" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="FlightsSchedule" Relationship="Self.FK_FlightsSchedule_Airlines" FromRole="Airlines" ToRole="FlightsSchedule" />
+        </EntityType>
+        <EntityType Name="Brigades">
+          <Key>
+            <PropertyRef Name="BrigadeID" />
+          </Key>
+          <Property Name="BrigadeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PlaneID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Planes" Relationship="Self.FK_Brigades_Planes" FromRole="Brigades" ToRole="Planes" />
+          <NavigationProperty Name="Workers" Relationship="Self.FK_Workers_Brigades" FromRole="Brigades" ToRole="Workers" />
+        </EntityType>
+        <EntityType Name="Discounts">
+          <Key>
+            <PropertyRef Name="DiscountID" />
+          </Key>
+          <Property Name="DiscountID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DiscountType" Type="String" MaxLength="70" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DiscountAmount" Type="Decimal" Precision="5" Scale="2" Nullable="false" />
+          <NavigationProperty Name="TicketsSales" Relationship="Self.FK__TicketsSa__Disco__71D1E811" FromRole="Discounts" ToRole="TicketsSales" />
+        </EntityType>
+        <EntityType Name="FlightsSchedule">
+          <Key>
+            <PropertyRef Name="FlightID" />
+          </Key>
+          <Property Name="FlightID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PlaneID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DepartureDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TicketPrice" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="RouteID" Type="Int32" Nullable="false" />
+          <Property Name="AirlineID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Airlines" Relationship="Self.FK_FlightsSchedule_Airlines" FromRole="FlightsSchedule" ToRole="Airlines" />
+          <NavigationProperty Name="Routes" Relationship="Self.FK__FlightsSc__Route__6A30C649" FromRole="FlightsSchedule" ToRole="Routes" />
+          <NavigationProperty Name="Planes" Relationship="Self.FK_FlightsSchedule_Planes" FromRole="FlightsSchedule" ToRole="Planes" />
+          <NavigationProperty Name="TicketsSales" Relationship="Self.FK_TicketsSales_FlightsSchedule" FromRole="FlightsSchedule" ToRole="TicketsSales" />
+        </EntityType>
+        <EntityType Name="Passengers">
+          <Key>
+            <PropertyRef Name="PassengerID" />
+          </Key>
+          <Property Name="PassengerID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FirstName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Patronymic" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PassportSeriesNumber" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="Gender" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Birthday" Type="DateTime" Precision="0" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Photo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TicketsSales" Relationship="Self.FK__TicketsSa__Passe__6FE99F9F" FromRole="Passengers" ToRole="TicketsSales" />
+        </EntityType>
+        <EntityType Name="Planes">
+          <Key>
+            <PropertyRef Name="PlaneID" />
+          </Key>
+          <Property Name="PlaneID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ProductionYear" Type="Int32" Nullable="false" />
+          <Property Name="SeatCapacity" Type="Int32" Nullable="false" />
+          <Property Name="CargoCapacity" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Brigades" Relationship="Self.FK_Brigades_Planes" FromRole="Planes" ToRole="Brigades" />
+          <NavigationProperty Name="FlightsSchedule" Relationship="Self.FK_FlightsSchedule_Planes" FromRole="Planes" ToRole="FlightsSchedule" />
+        </EntityType>
+        <EntityType Name="Positions">
+          <Key>
+            <PropertyRef Name="PositionID" />
+          </Key>
+          <Property Name="PositionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PositionName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Workers" Relationship="Self.FK_Workers_Positions" FromRole="Positions" ToRole="Workers" />
+        </EntityType>
+        <EntityType Name="Routes">
+          <Key>
+            <PropertyRef Name="RouteID" />
+          </Key>
+          <Property Name="RouteID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DeparturePlace" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ArrivalPlace" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TransferPoint" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="RouteTimeInHours" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="FlightsSchedule" Relationship="Self.FK__FlightsSc__Route__6A30C649" FromRole="Routes" ToRole="FlightsSchedule" />
+        </EntityType>
+        <EntityType Name="TicketsSales">
+          <Key>
+            <PropertyRef Name="SaleID" />
+          </Key>
+          <Property Name="SaleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PassengerID" Type="Int32" Nullable="false" />
+          <Property Name="SaleDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="SaleTime" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="FlightID" Type="Int32" Nullable="false" />
+          <Property Name="DiscountID" Type="Int32" />
+          <Property Name="HasBaggage" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Discounts" Relationship="Self.FK__TicketsSa__Disco__71D1E811" FromRole="TicketsSales" ToRole="Discounts" />
+          <NavigationProperty Name="FlightsSchedule" Relationship="Self.FK_TicketsSales_FlightsSchedule" FromRole="TicketsSales" ToRole="FlightsSchedule" />
+          <NavigationProperty Name="Passengers" Relationship="Self.FK__TicketsSa__Passe__6FE99F9F" FromRole="TicketsSales" ToRole="Passengers" />
+        </EntityType>
+        <EntityType Name="Workers">
+          <Key>
+            <PropertyRef Name="WorkerID" />
+          </Key>
+          <Property Name="WorkerID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BirthYear" Type="Int32" Nullable="false" />
+          <Property Name="HireYear" Type="Int32" Nullable="false" />
+          <Property Name="PositionID" Type="Int32" Nullable="false" />
+          <Property Name="BrigadeID" Type="Int32" />
+          <Property Name="Gender" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Street" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HouseNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Brigades" Relationship="Self.FK_Workers_Brigades" FromRole="Workers" ToRole="Brigades" />
+          <NavigationProperty Name="Positions" Relationship="Self.FK_Workers_Positions" FromRole="Workers" ToRole="Positions" />
+        </EntityType>
+        <Association Name="FK_FlightsSchedule_Airlines">
+          <End Role="Airlines" Type="Self.Airlines" Multiplicity="1" />
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Airlines">
+              <PropertyRef Name="AirlineID" />
+            </Principal>
+            <Dependent Role="FlightsSchedule">
+              <PropertyRef Name="AirlineID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Brigades_Planes">
+          <End Role="Planes" Type="Self.Planes" Multiplicity="1" />
+          <End Role="Brigades" Type="Self.Brigades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Planes">
+              <PropertyRef Name="PlaneID" />
+            </Principal>
+            <Dependent Role="Brigades">
+              <PropertyRef Name="PlaneID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Workers_Brigades">
+          <End Role="Brigades" Type="Self.Brigades" Multiplicity="0..1" />
+          <End Role="Workers" Type="Self.Workers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brigades">
+              <PropertyRef Name="BrigadeID" />
+            </Principal>
+            <Dependent Role="Workers">
+              <PropertyRef Name="BrigadeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TicketsSa__Disco__71D1E811">
+          <End Role="Discounts" Type="Self.Discounts" Multiplicity="0..1" />
+          <End Role="TicketsSales" Type="Self.TicketsSales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Discounts">
+              <PropertyRef Name="DiscountID" />
+            </Principal>
+            <Dependent Role="TicketsSales">
+              <PropertyRef Name="DiscountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__FlightsSc__Route__6A30C649">
+          <End Role="Routes" Type="Self.Routes" Multiplicity="1" />
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Routes">
+              <PropertyRef Name="RouteID" />
+            </Principal>
+            <Dependent Role="FlightsSchedule">
+              <PropertyRef Name="RouteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FlightsSchedule_Planes">
+          <End Role="Planes" Type="Self.Planes" Multiplicity="1" />
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Planes">
+              <PropertyRef Name="PlaneID" />
+            </Principal>
+            <Dependent Role="FlightsSchedule">
+              <PropertyRef Name="PlaneID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TicketsSales_FlightsSchedule">
+          <End Role="FlightsSchedule" Type="Self.FlightsSchedule" Multiplicity="1" />
+          <End Role="TicketsSales" Type="Self.TicketsSales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FlightsSchedule">
+              <PropertyRef Name="FlightID" />
+            </Principal>
+            <Dependent Role="TicketsSales">
+              <PropertyRef Name="FlightID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TicketsSa__Passe__6FE99F9F">
+          <End Role="Passengers" Type="Self.Passengers" Multiplicity="1" />
+          <End Role="TicketsSales" Type="Self.TicketsSales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Passengers">
+              <PropertyRef Name="PassengerID" />
+            </Principal>
+            <Dependent Role="TicketsSales">
+              <PropertyRef Name="PassengerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Workers_Positions">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="1" />
+          <End Role="Workers" Type="Self.Workers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="PositionID" />
+            </Principal>
+            <Dependent Role="Workers">
+              <PropertyRef Name="PositionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SalimgareevaAirportDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Airlines" EntityType="Self.Airlines" />
+          <EntitySet Name="Brigades" EntityType="Self.Brigades" />
+          <EntitySet Name="Discounts" EntityType="Self.Discounts" />
+          <EntitySet Name="FlightsSchedule" EntityType="Self.FlightsSchedule" />
+          <EntitySet Name="Passengers" EntityType="Self.Passengers" />
+          <EntitySet Name="Planes" EntityType="Self.Planes" />
+          <EntitySet Name="Positions" EntityType="Self.Positions" />
+          <EntitySet Name="Routes" EntityType="Self.Routes" />
+          <EntitySet Name="TicketsSales" EntityType="Self.TicketsSales" />
+          <EntitySet Name="Workers" EntityType="Self.Workers" />
+          <AssociationSet Name="FK_FlightsSchedule_Airlines" Association="Self.FK_FlightsSchedule_Airlines">
+            <End Role="Airlines" EntitySet="Airlines" />
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Brigades_Planes" Association="Self.FK_Brigades_Planes">
+            <End Role="Planes" EntitySet="Planes" />
+            <End Role="Brigades" EntitySet="Brigades" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Workers_Brigades" Association="Self.FK_Workers_Brigades">
+            <End Role="Brigades" EntitySet="Brigades" />
+            <End Role="Workers" EntitySet="Workers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TicketsSa__Disco__71D1E811" Association="Self.FK__TicketsSa__Disco__71D1E811">
+            <End Role="Discounts" EntitySet="Discounts" />
+            <End Role="TicketsSales" EntitySet="TicketsSales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FlightsSc__Route__6A30C649" Association="Self.FK__FlightsSc__Route__6A30C649">
+            <End Role="Routes" EntitySet="Routes" />
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FlightsSchedule_Planes" Association="Self.FK_FlightsSchedule_Planes">
+            <End Role="Planes" EntitySet="Planes" />
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TicketsSales_FlightsSchedule" Association="Self.FK_TicketsSales_FlightsSchedule">
+            <End Role="FlightsSchedule" EntitySet="FlightsSchedule" />
+            <End Role="TicketsSales" EntitySet="TicketsSales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TicketsSa__Passe__6FE99F9F" Association="Self.FK__TicketsSa__Passe__6FE99F9F">
+            <End Role="Passengers" EntitySet="Passengers" />
+            <End Role="TicketsSales" EntitySet="TicketsSales" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Workers_Positions" Association="Self.FK_Workers_Positions">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Workers" EntitySet="Workers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище SalimgareevaAirportDBModelContainer" CdmEntityContainer="SalimgareevaAirportDBEntities">
+          <EntitySetMapping Name="Airlines">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Airlines">
+              <MappingFragment StoreEntitySet="Airlines">
+                <ScalarProperty Name="AirlineID" ColumnName="AirlineID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="LogoImage" ColumnName="LogoImage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Brigades">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Brigades">
+              <MappingFragment StoreEntitySet="Brigades">
+                <ScalarProperty Name="BrigadeID" ColumnName="BrigadeID" />
+                <ScalarProperty Name="PlaneID" ColumnName="PlaneID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Discounts">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Discounts">
+              <MappingFragment StoreEntitySet="Discounts">
+                <ScalarProperty Name="DiscountID" ColumnName="DiscountID" />
+                <ScalarProperty Name="DiscountType" ColumnName="DiscountType" />
+                <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FlightsSchedule">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.FlightsSchedule">
+              <MappingFragment StoreEntitySet="FlightsSchedule">
+                <ScalarProperty Name="FlightID" ColumnName="FlightID" />
+                <ScalarProperty Name="PlaneID" ColumnName="PlaneID" />
+                <ScalarProperty Name="DepartureDateTime" ColumnName="DepartureDateTime" />
+                <ScalarProperty Name="TicketPrice" ColumnName="TicketPrice" />
+                <ScalarProperty Name="RouteID" ColumnName="RouteID" />
+                <ScalarProperty Name="AirlineID" ColumnName="AirlineID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Passengers">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Passengers">
+              <MappingFragment StoreEntitySet="Passengers">
+                <ScalarProperty Name="PassengerID" ColumnName="PassengerID" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+                <ScalarProperty Name="PassportSeriesNumber" ColumnName="PassportSeriesNumber" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Planes">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Planes">
+              <MappingFragment StoreEntitySet="Planes">
+                <ScalarProperty Name="PlaneID" ColumnName="PlaneID" />
+                <ScalarProperty Name="ProductionYear" ColumnName="ProductionYear" />
+                <ScalarProperty Name="SeatCapacity" ColumnName="SeatCapacity" />
+                <ScalarProperty Name="CargoCapacity" ColumnName="CargoCapacity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Positions">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Positions">
+              <MappingFragment StoreEntitySet="Positions">
+                <ScalarProperty Name="PositionID" ColumnName="PositionID" />
+                <ScalarProperty Name="PositionName" ColumnName="PositionName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Routes">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Routes">
+              <MappingFragment StoreEntitySet="Routes">
+                <ScalarProperty Name="RouteID" ColumnName="RouteID" />
+                <ScalarProperty Name="DeparturePlace" ColumnName="DeparturePlace" />
+                <ScalarProperty Name="ArrivalPlace" ColumnName="ArrivalPlace" />
+                <ScalarProperty Name="TransferPoint" ColumnName="TransferPoint" />
+                <ScalarProperty Name="RouteTimeInHours" ColumnName="RouteTimeInHours" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TicketsSales">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.TicketsSales">
+              <MappingFragment StoreEntitySet="TicketsSales">
+                <ScalarProperty Name="SaleID" ColumnName="SaleID" />
+                <ScalarProperty Name="PassengerID" ColumnName="PassengerID" />
+                <ScalarProperty Name="SaleDate" ColumnName="SaleDate" />
+                <ScalarProperty Name="SaleTime" ColumnName="SaleTime" />
+                <ScalarProperty Name="FlightID" ColumnName="FlightID" />
+                <ScalarProperty Name="DiscountID" ColumnName="DiscountID" />
+                <ScalarProperty Name="HasBaggage" ColumnName="HasBaggage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Workers">
+            <EntityTypeMapping TypeName="SalimgareevaAirportDBModel.Workers">
+              <MappingFragment StoreEntitySet="Workers">
+                <ScalarProperty Name="WorkerID" ColumnName="WorkerID" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+                <ScalarProperty Name="BirthYear" ColumnName="BirthYear" />
+                <ScalarProperty Name="HireYear" ColumnName="HireYear" />
+                <ScalarProperty Name="PositionID" ColumnName="PositionID" />
+                <ScalarProperty Name="BrigadeID" ColumnName="BrigadeID" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Street" ColumnName="Street" />
+                <ScalarProperty Name="HouseNumber" ColumnName="HouseNumber" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

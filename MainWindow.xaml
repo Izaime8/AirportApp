@@ -1,0 +1,23 @@
+﻿<Window x:Class="AirportApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AirportApp"
+        mc:Ignorable="d"
+        Title="Airport" Height="450" Width="800" Icon="images/plane.png">
+    <Grid Background="LightCyan">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Рейсы" FontSize="30" Margin="10" VerticalAlignment="Center" HorizontalAlignment="Center" ></TextBlock>
+        <Image Source="images/plane.png" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5" ></Image>
+        <Button Name="BackButton" Content="Назад" HorizontalAlignment="Right" VerticalAlignment="Center" Click="BackButton_Click" ></Button>
+
+        <Frame Grid.Row="1" Name="MainFrame" NavigationUIVisibility="Hidden" ContentRendered="MainFrame_ContentRendered" ></Frame>
+
+    </Grid>
+</Window>
